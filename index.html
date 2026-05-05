@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hotmídia — Sua marca na mesa de quem decide</title>
+  <meta name="description" content="Publicidade em saco de pão no Distrito Federal e Goiás. Sua marca no café da manhã de milhares de famílias." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Barlow+Condensed:wght@700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange: #E85A00;
+      --orange-dark: #C44A00;
+      --orange-light: #FF7A1A;
+      --orange-pale: #FFF3EC;
+      --white: #FFFFFF;
+      --dark: #1A1A1A;
+      --gray: #555;
+      --gray-light: #F5F5F5;
+      --border: #E0E0E0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      color: var(--dark);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--orange);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 24px; height: 64px;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 22px; font-weight: 900; color: var(--orange);
+      letter-spacing: 1px; text-decoration: none;
+    }
+    .nav-logo svg { width: 36px; height: 36px; }
+    .nav-links { display: flex; gap: 24px; list-style: none; }
+    .nav-links a {
+      font-size: 14px; font-weight: 600; color: var(--dark);
+      text-decoration: none; letter-spacing: 0.5px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--orange); }
+    .nav-cta {
+      background: var(--orange); color: white;
+      border: none; border-radius: 6px;
+      padding: 10px 20px; font-size: 14px; font-weight: 700;
+      cursor: pointer; text-decoration: none;
+      transition: background 0.2s, transform 0.1s;
+      white-space: nowrap;
+    }
+    .nav-cta:hover { background: var(--orange-dark); transform: translateY(-1px); }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      background: var(--orange);
+      display: flex; align-items: center;
+      padding: 100px 24px 60px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -100px; right: -100px;
+      width: 600px; height: 600px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 50%;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; bottom: -80px; left: -80px;
+      width: 400px; height: 400px;
+      background: rgba(0,0,0,0.06);
+      border-radius: 50%;
+    }
+    .hero-inner {
+      max-width: 960px; margin: 0 auto; width: 100%;
+      position: relative; z-index: 1;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      color: white; border: 1px solid rgba(255,255,255,0.4);
+      border-radius: 100px; padding: 6px 16px;
+      font-size: 13px; font-weight: 600; letter-spacing: 1px;
+      text-transform: uppercase; margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(48px, 8vw, 88px);
+      font-weight: 900; line-height: 0.95;
+      color: white; text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .hero h1 span {
+      display: block; color: rgba(255,255,255,0.3);
+      font-size: 0.6em;
+    }
+    .hero-sub {
+      font-size: clamp(16px, 2.5vw, 20px);
+      color: rgba(255,255,255,0.88);
+      max-width: 540px; line-height: 1.6;
+      margin-bottom: 40px;
+    }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      background: white; color: var(--orange);
+      border: none; border-radius: 8px;
+      padding: 16px 32px; font-size: 16px; font-weight: 700;
+      cursor: pointer; text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+    .btn-secondary {
+      background: transparent; color: white;
+      border: 2px solid rgba(255,255,255,0.6);
+      border-radius: 8px; padding: 16px 32px;
+      font-size: 16px; font-weight: 600;
+      cursor: pointer; text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-secondary:hover { border-color: white; background: rgba(255,255,255,0.1); }
+    .hero-stats {
+      display: flex; gap: 40px; margin-top: 60px;
+      padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.2);
+      flex-wrap: wrap;
+    }
+    .stat { }
+    .stat-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 40px; font-weight: 900; color: white; line-height: 1;
+    }
+    .stat-label { font-size: 13px; color: rgba(255,255,255,0.7); margin-top: 4px; }
+
+    /* ─── SECTION BASE ─── */
+    section { padding: 80px 24px; }
+    .container { max-width: 960px; margin: 0 auto; }
+    .section-label {
+      font-size: 12px; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--orange);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 900; line-height: 1.05;
+      text-transform: uppercase; color: var(--dark);
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 17px; color: var(--gray);
+      max-width: 560px; line-height: 1.6;
+      margin-bottom: 48px;
+    }
+
+    /* ─── COMO FUNCIONA ─── */
+    #como-funciona { background: var(--gray-light); }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0;
+      position: relative;
+    }
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 32px; left: 0; right: 0; height: 2px;
+      background: var(--border);
+      z-index: 0;
+    }
+    .step {
+      display: flex; flex-direction: column;
+      align-items: flex-start; padding: 0 24px 0 0;
+      position: relative; z-index: 1;
+    }
+    .step-num {
+      width: 64px; height: 64px;
+      background: var(--orange); color: white;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 24px; font-weight: 900;
+      margin-bottom: 20px;
+      border: 4px solid var(--gray-light);
+    }
+    .step h3 {
+      font-size: 15px; font-weight: 700;
+      color: var(--dark); margin-bottom: 8px;
+    }
+    .step p { font-size: 14px; color: var(--gray); line-height: 1.5; }
+
+    /* ─── PRODUTO ─── */
+    .produto-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px; align-items: center;
+    }
+    .produto-img {
+      background: var(--orange);
+      border-radius: 16px; overflow: hidden;
+      aspect-ratio: 4/5;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .produto-img-placeholder {
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.9); text-align: center; padding: 32px;
+    }
+    .produto-img-placeholder svg { width: 80px; height: 80px; margin-bottom: 16px; opacity: 0.8; }
+    .produto-img-placeholder p { font-size: 14px; opacity: 0.7; }
+    .specs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px; margin-top: 32px;
+    }
+    .spec {
+      background: var(--orange-pale);
+      border-left: 3px solid var(--orange);
+      border-radius: 0 8px 8px 0;
+      padding: 14px 16px;
+    }
+    .spec-val {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 22px; font-weight: 900; color: var(--orange);
+    }
+    .spec-key { font-size: 12px; color: var(--gray); margin-top: 2px; }
+
+    /* ─── DIFERENCIAIS ─── */
+    #diferenciais { background: var(--dark); }
+    #diferenciais .section-title { color: white; }
+    #diferenciais .section-sub { color: rgba(255,255,255,0.6); }
+    #diferenciais .section-label { color: var(--orange-light); }
+    .diferenciais-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .diferencial {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px; padding: 28px;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .diferencial:hover {
+      background: rgba(255,255,255,0.08);
+      transform: translateY(-4px);
+    }
+    .diferencial-icon {
+      width: 48px; height: 48px;
+      background: var(--orange); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px; font-size: 22px;
+    }
+    .diferencial h3 {
+      font-size: 16px; font-weight: 700; color: white; margin-bottom: 8px;
+    }
+    .diferencial p { font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+    /* ─── REGIÕES ─── */
+    #regioes { background: var(--white); }
+    .regioes-tabs {
+      display: flex; gap: 8px; margin-bottom: 32px; flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 10px 20px; border-radius: 100px;
+      border: 2px solid var(--border);
+      background: white; font-size: 14px; font-weight: 600;
+      cursor: pointer; transition: all 0.2s; color: var(--gray);
+    }
+    .tab-btn.active {
+      background: var(--orange); border-color: var(--orange); color: white;
+    }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    .regioes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 10px;
+    }
+    .regiao-tag {
+      background: var(--orange-pale);
+      border: 1px solid rgba(232,90,0,0.2);
+      border-radius: 8px; padding: 10px 14px;
+      font-size: 13px; font-weight: 600; color: var(--orange-dark);
+      text-align: center;
+    }
+
+    /* ─── SOBRE ─── */
+    #sobre { background: var(--orange-pale); }
+    .sobre-grid {
+      display: grid; grid-template-columns: 1fr 2fr;
+      gap: 64px; align-items: center;
+    }
+    .sobre-foto {
+      aspect-ratio: 1; border-radius: 50%;
+      background: var(--orange);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; border: 6px solid white;
+      box-shadow: 0 16px 48px rgba(232,90,0,0.25);
+    }
+    .sobre-foto svg { width: 60%; height: 60%; opacity: 0.6; color: white; }
+    .sobre-nome {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 36px; font-weight: 900; color: var(--dark);
+      margin-bottom: 4px;
+    }
+    .sobre-cargo { font-size: 14px; color: var(--orange); font-weight: 600; margin-bottom: 20px; }
+    .sobre-texto { font-size: 16px; color: var(--gray); line-height: 1.7; }
+
+    /* ─── FORMULÁRIO ─── */
+    #orcamento { background: var(--dark); }
+    #orcamento .section-title { color: white; }
+    #orcamento .section-label { color: var(--orange-light); }
+    #orcamento .section-sub { color: rgba(255,255,255,0.6); }
+    .form-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label {
+      font-size: 13px; font-weight: 600;
+      color: rgba(255,255,255,0.7); letter-spacing: 0.5px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 8px; padding: 14px 16px;
+      font-size: 15px; color: white;
+      font-family: 'Barlow', sans-serif;
+      transition: border-color 0.2s;
+      -webkit-appearance: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none; border-color: var(--orange);
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(255,255,255,0.3); }
+    .form-group select option { background: #1A1A1A; color: white; }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-submit {
+      grid-column: 1 / -1;
+      background: var(--orange); color: white;
+      border: none; border-radius: 8px;
+      padding: 18px 32px; font-size: 16px; font-weight: 700;
+      cursor: pointer; font-family: 'Barlow', sans-serif;
+      transition: background 0.2s, transform 0.1s;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+    }
+    .form-submit:hover { background: var(--orange-light); transform: translateY(-1px); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #111; padding: 48px 24px 32px;
+      border-top: 3px solid var(--orange);
+    }
+    .footer-inner {
+      max-width: 960px; margin: 0 auto;
+      display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 24px;
+    }
+    .footer-brand {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 28px; font-weight: 900; color: var(--orange);
+      letter-spacing: 1px;
+    }
+    .footer-tagline { font-size: 13px; color: rgba(255,255,255,0.4); margin-top: 4px; }
+    .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
+    .footer-links a {
+      color: rgba(255,255,255,0.5); text-decoration: none;
+      font-size: 13px; transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--orange); }
+    .footer-copy {
+      width: 100%; text-align: center;
+      font-size: 12px; color: rgba(255,255,255,0.25);
+      margin-top: 32px; padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    /* ─── WHATSAPP FLOAT ─── */
+    .wa-float {
+      position: fixed; bottom: 24px; right: 24px; z-index: 200;
+      background: #25D366; color: white;
+      border-radius: 100px; padding: 14px 20px 14px 16px;
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; font-weight: 700; font-size: 14px;
+      box-shadow: 0 8px 32px rgba(37,211,102,0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+      animation: pulse 2s infinite;
+    }
+    .wa-float:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(37,211,102,0.5);
+    }
+    .wa-float svg { width: 22px; height: 22px; flex-shrink: 0; }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 8px 32px rgba(37,211,102,0.4); }
+      50% { box-shadow: 0 8px 48px rgba(37,211,102,0.6); }
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .produto-grid,
+      .sobre-grid { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-group.full { grid-column: 1; }
+      .steps { grid-template-columns: 1fr; }
+      .steps::before { display: none; }
+      .step { padding: 0 0 32px 0; flex-direction: row; gap: 20px; align-items: flex-start; }
+      .step-num { flex-shrink: 0; margin-bottom: 0; }
+      .hero-stats { gap: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <svg viewBox="0 0 36 36" fill="none">
+      <rect x="2" y="18" width="32" height="16" rx="3" fill="#E85A00"/>
+      <ellipse cx="9" cy="18" rx="5" ry="8" fill="#E85A00" stroke="white" stroke-width="1.5"/>
+      <ellipse cx="18" cy="15" rx="6" ry="10" fill="#E85A00" stroke="white" stroke-width="1.5"/>
+      <ellipse cx="27" cy="18" rx="5" ry="8" fill="#E85A00" stroke="white" stroke-width="1.5"/>
+    </svg>
+    HOTMÍDIA
+  </a>
+  <ul class="nav-links">
+    <li><a href="#como-funciona">Como Funciona</a></li>
+    <li><a href="#produto">Produto</a></li>
+    <li><a href="#regioes">Regiões</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+  </ul>
+  <a href="#orcamento" class="nav-cta">Pedir Orçamento</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">🍞 Publicidade em Saco de Pão — DF e Goiás</div>
+    <h1>
+      Sua marca<br/>
+      na mesa de<br/>
+      <span>quem decide.</span>
+    </h1>
+    <p class="hero-sub">
+      Enquanto outros lutam por 3 segundos no feed, a Hotmídia coloca sua marca no momento mais sagrado do brasileiro — o café da manhã. Sem algoritmo. Sem botão de pular.
+    </p>
+    <div class="hero-actions">
+      <a href="https://wa.me/5561996805661?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Hotm%C3%ADdia%20e%20quero%20saber%20como%20anunciar%20no%20saco%20de%20p%C3%A3o." class="btn-primary" target="_blank">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        Quero Anunciar
+      </a>
+      <a href="#como-funciona" class="btn-secondary">
+        Como Funciona →
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">30K</div>
+        <div class="stat-label">sacos por tiragem</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">36</div>
+        <div class="stat-label">módulos por saco</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">20</div>
+        <div class="stat-label">dias de exposição</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">+40</div>
+        <div class="stat-label">regiões do DF e GO</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="como-funciona">
+  <div class="container">
+    <div class="section-label">Passo a Passo</div>
+    <h2 class="section-title">Como Funciona</h2>
+    <p class="section-sub">Do primeiro contato até sua marca na mesa do seu cliente. Simples, rápido e com resultado real.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <h3>Você entra em contato</h3>
+          <p>Chama no WhatsApp, conta sobre o seu negócio e a região onde quer anunciar.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <h3>Recebe o orçamento</h3>
+          <p>Enviamos a proposta personalizada com as opções de módulos e zonas disponíveis.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <h3>Pagamento e arte</h3>
+          <p>Após o pagamento, cuidamos de tudo — você fornece a arte ou a gente cria. Incluído no preço.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div>
+          <h3>Produção e entrega</h3>
+          <p>Em até 25 dias os sacos chegam em Brasília e são distribuídos gratuitamente nas padarias parceiras.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div>
+          <h3>Sua marca na mesa</h3>
+          <p>Por até 20 dias, a família inteira vê seu anúncio no momento mais tranquilo do dia. Você recebe o relatório completo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUTO -->
+<section id="produto">
+  <div class="container">
+    <div class="produto-grid">
+      <div class="produto-img">
+        <div class="produto-img-placeholder">
+          <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="15" y="30" width="50" height="40" rx="6" fill="white" fill-opacity="0.3"/>
+            <path d="M20 30 Q25 10 32 20 Q38 8 40 18 Q44 6 50 16 Q56 8 60 30" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </svg>
+          <p>Saco de Pão Kraft 5kg<br/>com sua publicidade impressa</p>
+        </div>
+      </div>
+      <div>
+        <div class="section-label">O Produto</div>
+        <h2 class="section-title">O Saco de Pão<br/>que Vende</h2>
+        <p class="section-sub">Biodegradável, ecológico e produzido com papel certificado. Tintas atóxicas à base de água. Distribuído gratuitamente nas padarias.</p>
+        <div class="specs">
+          <div class="spec">
+            <div class="spec-val">5kg</div>
+            <div class="spec-key">Modelo do saco</div>
+          </div>
+          <div class="spec">
+            <div class="spec-val">36</div>
+            <div class="spec-key">Módulos disponíveis</div>
+          </div>
+          <div class="spec">
+            <div class="spec-val">30K</div>
+            <div class="spec-key">Sacos por tiragem</div>
+          </div>
+          <div class="spec">
+            <div class="spec-val">20d</div>
+            <div class="spec-key">Tempo de distribuição</div>
+          </div>
+          <div class="spec">
+            <div class="spec-val">4 cores</div>
+            <div class="spec-key">Impressão flexográfica</div>
+          </div>
+          <div class="spec">
+            <div class="spec-val">10</div>
+            <div class="spec-key">Padarias por zona</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section id="diferenciais">
+  <div class="container">
+    <div class="section-label">Por que a Hotmídia</div>
+    <h2 class="section-title">Não tem como<br/>pular.</h2>
+    <p class="section-sub">Enquanto toda mídia compete por atenção, a Hotmídia já chegou na casa do seu cliente. Sem disputa, sem algoritmo.</p>
+    <div class="diferenciais-grid">
+      <div class="diferencial">
+        <div class="diferencial-icon">☕</div>
+        <h3>Momento Ideal</h3>
+        <p>Sua marca aparece no café da manhã — o momento mais tranquilo e receptivo do dia, antes de qualquer distração.</p>
+      </div>
+      <div class="diferencial">
+        <div class="diferencial-icon">🏠</div>
+        <h3>Entra na Casa</h3>
+        <p>O saco vai do balcão da padaria direto para a mesa da família. Não é um clique — é presença física real.</p>
+      </div>
+      <div class="diferencial">
+        <div class="diferencial-icon">👨‍👩‍👧</div>
+        <h3>Toda a Família Vê</h3>
+        <p>Em cada lar, uma média de 4 pessoas são impactadas. Todos veem, por horas, sem poder ignorar.</p>
+      </div>
+      <div class="diferencial">
+        <div class="diferencial-icon">📍</div>
+        <h3>Segmentação Cirúrgica</h3>
+        <p>Você escolhe exatamente o bairro onde seu cliente mora. Sem desperdício de verba, sem público fora de área.</p>
+      </div>
+      <div class="diferencial">
+        <div class="diferencial-icon">🌱</div>
+        <h3>Mídia Ecológica</h3>
+        <p>Papel kraft biodegradável, tintas atóxicas à base de água. Sustentável e com apelo afetivo real para o consumidor.</p>
+      </div>
+      <div class="diferencial">
+        <div class="diferencial-icon">📊</div>
+        <h3>Relatório de Campanha</h3>
+        <p>Ao final de cada tiragem você recebe relatório completo com fotos das padarias, quantidade distribuída e registro da arte.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REGIÕES -->
+<section id="regioes">
+  <div class="container">
+    <div class="section-label">Onde Atuamos</div>
+    <h2 class="section-title">DF e Entorno<br/>de Goiás</h2>
+    <p class="section-sub">Presente em todas as regiões administrativas do Distrito Federal e nos principais municípios do entorno goiano.</p>
+
+    <div class="regioes-tabs">
+      <button class="tab-btn active" onclick="showTab('df', this)">Distrito Federal</button>
+      <button class="tab-btn" onclick="showTab('go', this)">Entorno Goiás</button>
+    </div>
+
+    <div id="tab-df" class="tab-content active">
+      <div class="regioes-grid">
+        <div class="regiao-tag">Águas Claras</div>
+        <div class="regiao-tag">Arniqueira/Areal</div>
+        <div class="regiao-tag">Brazlândia</div>
+        <div class="regiao-tag">Candangolândia</div>
+        <div class="regiao-tag">Ceilândia Norte</div>
+        <div class="regiao-tag">Ceilândia Sul</div>
+        <div class="regiao-tag">P Sul e P Norte</div>
+        <div class="regiao-tag">Sol Nascente</div>
+        <div class="regiao-tag">Cidade Estrutural</div>
+        <div class="regiao-tag">Cruzeiro</div>
+        <div class="regiao-tag">Gama</div>
+        <div class="regiao-tag">Guará</div>
+        <div class="regiao-tag">Itapoã</div>
+        <div class="regiao-tag">Jardim Botânico</div>
+        <div class="regiao-tag">Lago Norte</div>
+        <div class="regiao-tag">Lago Sul</div>
+        <div class="regiao-tag">Núcleo Bandeirante</div>
+        <div class="regiao-tag">Paranoá</div>
+        <div class="regiao-tag">Park Way</div>
+        <div class="regiao-tag">Asa Norte</div>
+        <div class="regiao-tag">Asa Sul</div>
+        <div class="regiao-tag">Noroeste</div>
+        <div class="regiao-tag">Recanto das Emas</div>
+        <div class="regiao-tag">Riacho Fundo I</div>
+        <div class="regiao-tag">Riacho Fundo II</div>
+        <div class="regiao-tag">Samambaia Sul</div>
+        <div class="regiao-tag">Samambaia Norte</div>
+        <div class="regiao-tag">Santa Maria</div>
+        <div class="regiao-tag">São Sebastião</div>
+        <div class="regiao-tag">Jardins Mangueiral</div>
+        <div class="regiao-tag">Sudoeste/Octogonal</div>
+        <div class="regiao-tag">Taguatinga Norte</div>
+        <div class="regiao-tag">Taguatinga Sul</div>
+        <div class="regiao-tag">Vicente Pires</div>
+      </div>
+    </div>
+
+    <div id="tab-go" class="tab-content">
+      <div class="regioes-grid">
+        <div class="regiao-tag">Águas Lindas de Goiás</div>
+        <div class="regiao-tag">Cidade Ocidental</div>
+        <div class="regiao-tag">Luziânia</div>
+        <div class="regiao-tag">Novo Gama</div>
+        <div class="regiao-tag">Santo Antônio do Descoberto</div>
+        <div class="regiao-tag">Valparaíso de Goiás</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="container">
+    <div class="sobre-grid">
+      <div class="sobre-foto">
+        <svg viewBox="0 0 80 80" fill="none">
+          <circle cx="40" cy="30" r="16" fill="white" fill-opacity="0.5"/>
+          <path d="M10 72c0-16.569 13.431-30 30-30s30 13.431 30 30" fill="white" fill-opacity="0.3"/>
+        </svg>
+      </div>
+      <div>
+        <div class="section-label">Quem está por trás</div>
+        <div class="sobre-nome">Cristiano Reis</div>
+        <div class="sobre-cargo">Fundador — Hotmídia</div>
+        <p class="sobre-texto">
+          Publicitário de formação, Cristiano fundou a Hotmídia em 2020 com uma convicção simples: em um mundo saturado de mídia digital, o espaço mais valioso é o analógico. A ideia nasceu em 2019, quando percebeu que o saco de pão — onipresente nas mesas brasileiras — era uma mídia inexplorada com potencial enorme.<br/><br/>
+          Apaixonado por gráfica, publicidade alternativa e pela possibilidade de capilarizar informação de forma democrática, ele criou um modelo que conecta anunciantes locais às famílias da sua região de forma direta, afetiva e sem intermediários digitais.<br/><br/>
+          A Hotmídia existe para levar marcas onde o digital não chega: dentro de casa, na hora do café da manhã, na mesa de quem decide.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMULÁRIO -->
+<section id="orcamento">
+  <div class="container">
+    <div class="section-label">Fale Conosco</div>
+    <h2 class="section-title">Solicite seu<br/>Orçamento</h2>
+    <p class="section-sub">Preencha o formulário e entraremos em contato pelo WhatsApp com a proposta personalizada para o seu negócio.</p>
+
+    <form class="form-grid" id="formOrcamento">
+      <div class="form-group">
+        <label>Nome completo *</label>
+        <input type="text" placeholder="Seu nome" required id="f-nome"/>
+      </div>
+      <div class="form-group">
+        <label>WhatsApp *</label>
+        <input type="tel" placeholder="(61) 9 0000-0000" required id="f-whats"/>
+      </div>
+      <div class="form-group">
+        <label>Empresa *</label>
+        <input type="text" placeholder="Nome da sua empresa" required id="f-empresa"/>
+      </div>
+      <div class="form-group">
+        <label>Segmento do negócio *</label>
+        <select required id="f-segmento">
+          <option value="">Selecione...</option>
+          <option>Academia / Fitness</option>
+          <option>Clínica / Saúde</option>
+          <option>Escola / Educação</option>
+          <option>Farmácia</option>
+          <option>Imobiliária / Construtora</option>
+          <option>Igreja / Religioso</option>
+          <option>Provedor de Internet</option>
+          <option>Restaurante / Alimentação</option>
+          <option>Supermercado / Varejo</option>
+          <option>Serviços em Geral</option>
+          <option>Outro</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Região de interesse *</label>
+        <select required id="f-regiao">
+          <option value="">Selecione...</option>
+          <option>Samambaia Sul</option>
+          <option>Samambaia Norte</option>
+          <option>Ceilândia</option>
+          <option>Taguatinga</option>
+          <option>Águas Claras</option>
+          <option>Plano Piloto</option>
+          <option>Gama</option>
+          <option>Santa Maria</option>
+          <option>Riacho Fundo II</option>
+          <option>Lago Sul</option>
+          <option>Lago Norte</option>
+          <option>Sudoeste/Octogonal</option>
+          <option>Outra região do DF</option>
+          <option>Entorno Goiás</option>
+          <option>Mais de uma região</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Quantidade de módulos</label>
+        <select id="f-modulos">
+          <option value="">Não sei ainda</option>
+          <option>1 a 2 módulos</option>
+          <option>3 a 5 módulos</option>
+          <option>6 a 9 módulos</option>
+          <option>10 ou mais módulos</option>
+          <option>Saco inteiro (36 módulos)</option>
+        </select>
+      </div>
+      <div class="form-group full">
+        <label>Mensagem (opcional)</label>
+        <textarea placeholder="Conte um pouco sobre o seu negócio e o que você espera da campanha..." id="f-msg"></textarea>
+      </div>
+      <button type="button" class="form-submit" onclick="enviarForm()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        Enviar pelo WhatsApp
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">HOTMÍDIA</div>
+      <div class="footer-tagline">Sua marca na mesa de quem decide.</div>
+    </div>
+    <div class="footer-links">
+      <a href="https://instagram.com/hot.midia" target="_blank">@hot.midia</a>
+      <a href="https://wa.me/5561996805661?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Hotm%C3%ADdia%20e%20quero%20saber%20como%20anunciar%20no%20saco%20de%20p%C3%A3o." target="_blank">WhatsApp</a>
+      <a href="#como-funciona">Como Funciona</a>
+      <a href="#orcamento">Orçamento</a>
+    </div>
+  </div>
+  <div class="footer-copy">
+    © 2026 Hotmídia — Publicidade em Saco de Pão · Brasília, DF · Todos os direitos reservados
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a class="wa-float" href="https://wa.me/5561996805661?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Hotm%C3%ADdia%20e%20quero%20saber%20como%20anunciar%20no%20saco%20de%20p%C3%A3o." target="_blank">
+  <svg viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+  Quero Anunciar
+</a>
+
+<script>
+  // Tabs
+  function showTab(id, btn) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // Form → WhatsApp
+  function enviarForm() {
+    const nome = document.getElementById('f-nome').value.trim();
+    const whats = document.getElementById('f-whats').value.trim();
+    const empresa = document.getElementById('f-empresa').value.trim();
+    const segmento = document.getElementById('f-segmento').value;
+    const regiao = document.getElementById('f-regiao').value;
+    const modulos = document.getElementById('f-modulos').value;
+    const msg = document.getElementById('f-msg').value.trim();
+
+    if (!nome || !whats || !empresa || !segmento || !regiao) {
+      alert('Por favor, preencha todos os campos obrigatórios.');
+      return;
+    }
+
+    const texto = `Olá! Vim pelo site da Hotmídia e gostaria de solicitar um orçamento.\n\n` +
+      `👤 *Nome:* ${nome}\n` +
+      `📱 *WhatsApp:* ${whats}\n` +
+      `🏢 *Empresa:* ${empresa}\n` +
+      `🎯 *Segmento:* ${segmento}\n` +
+      `📍 *Região:* ${regiao}\n` +
+      `📦 *Módulos:* ${modulos || 'Não informado'}\n` +
+      (msg ? `💬 *Mensagem:* ${msg}` : '');
+
+    const url = `https://wa.me/5561996805661?text=${encodeURIComponent(texto)}`;
+    window.open(url, '_blank');
+  }
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
